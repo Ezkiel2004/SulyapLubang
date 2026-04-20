@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VELVRA — Summer Collection</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Poppins:wght@300;400;500;600&family=Pacifico&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- ════════════════════════════════════════════ TOAST ══ -->
+  <div id="toast-container"></div>
+
+  <!-- ════════════════════════════════════════════ MODALS ══ -->
+  <div id="modal-overlay" class="modal-overlay hidden" onclick="closeModal()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <div class="modal-title" id="modal-title"></div>
+        <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-footer" id="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════ NAVBAR ══ -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a class="nav-logo" onclick="navigate('home')">VELVRA</a>
+      <div class="nav-links">
+        <a onclick="navigate('home')">Home</a>
+        <a onclick="navigateProducts('Men')">Men</a>
+        <a onclick="navigateProducts('Women')">Women</a>
+        <a onclick="navigateProducts('Accessories')">Accessories</a>
+        <a onclick="navigateProducts()">Sale</a>
+      </div>
+      <div class="nav-search" id="search-wrap">
+        <i class="fas fa-search icon"></i>
+        <input type="text" placeholder="Search products..." id="nav-search-input" autocomplete="off"
+          oninput="handleSearch(this.value)"
+          onblur="setTimeout(()=>document.getElementById('search-dropdown').classList.add('hidden'),200)">
+        <div id="search-dropdown" class="search-results hidden"></div>
+      </div>
+      <div class="nav-actions">
+        <a class="nav-btn" onclick="navigate('cart')" title="Cart">
+          <i class="fas fa-shopping-bag"></i>
+          <span class="badge-count hidden" id="cart-count">0</span>
+        </a>
+        <div id="nav-user-area"></div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ════════════════════════════════════════════ PAGES ══ -->
+  <div id="app">
+
+    <!-- ██ HOME ██ -->
+    <div class="page active" id="page-home">
+      <div class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-grain"></div>
+        <div class="hero-deco">VELVRA</div>
+        <div class="hero-content container">
+          <div class="hero-label">☀️ Summer 2025 Collection</div>
+          <div class="hero-title">Chase The<br><em>Sunshine</em></div>
+          <div class="hero-desc">Breezy essentials for sun-kissed days. From beach to boardwalk — dress for the life you love.</div>
+          <div class="hero-actions">
+            <button class="btn btn-primary btn-lg" onclick="navigateProducts()"><i class="fas fa-umbrella-beach"></i> Shop Summer</button>
+            <button class="btn btn-outline btn-lg" onclick="navigateProducts('Women')">🌊 Women's</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="marquee-bar">
+        <div class="marquee-track">
+          <span>🌴 FREE SHIPPING OVER ₱2000</span><span class="marquee-dot">🐚</span>
+          <span>NEW SUMMER DROPS WEEKLY</span><span class="marquee-dot">🐚</span>
+          <span>BREATHABLE FABRICS FOR HOT DAYS</span><span class="marquee-dot">🐚</span>
+          <span>30-DAY RETURNS 🏖️</span><span class="marquee-dot">🐚</span>
+          <span>🌴 FREE SHIPPING OVER ₱2000</span><span class="marquee-dot">🐚</span>
+          <span>NEW SUMMER DROPS WEEKLY</span><span class="marquee-dot">🐚</span>
+          <span>BREATHABLE FABRICS FOR HOT DAYS</span><span class="marquee-dot">🐚</span>
+          <span>30-DAY RETURNS 🏖️</span><span class="marquee-dot">🐚</span>
+        </div>
+      </div>
+
+      <!-- Categories -->
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-eyebrow">🌊 Shop by Category</div>
+            <div class="section-title">Find Your Summer Style</div>
+          </div>
+          <div class="cat-grid">
+            <div class="cat-card" onclick="navigateProducts('Men')">
+              <div class="cat-bg cat-bg-men"></div>
+              <div class="cat-overlay"></div>
+              <div class="cat-icon"><i class="fas fa-person"></i></div>
+              <div class="cat-content">
+                <div class="cat-label">Men's Collection</div>
+                <div class="cat-count">Beach-ready shorts, tees & linens</div>
+              </div>
+            </div>
+            <div class="cat-card" onclick="navigateProducts('Women')">
+              <div class="cat-bg cat-bg-women"></div>
+              <div class="cat-overlay"></div>
+              <div class="cat-icon"><i class="fas fa-person-dress"></i></div>
+              <div class="cat-content">
+                <div class="cat-label">Women's Collection</div>
+                <div class="cat-count">Flowy dresses & tropical vibes</div>
+              </div>
+            </div>
+            <div class="cat-card" onclick="navigateProducts('Accessories')">
+              <div class="cat-bg cat-bg-acc"></div>
+              <div class="cat-overlay"></div>
+              <div class="cat-icon"><i class="fas fa-hat-cowboy"></i></div>
+              <div class="cat-content">
+                <div class="cat-label">Accessories</div>
+                <div class="cat-count">Hats, shades & beach essentials</div>
+              </div>
+            </div>
+            <div class="cat-card" onclick="navigateSale()">
+              <div class="cat-bg cat-bg-sale"></div>
+              <div class="cat-overlay"></div>
+              <div class="cat-icon"><i class="fas fa-sun"></i></div>
+              <div class="cat-content">
+                <div class="cat-label">Summer Sale 🔥</div>
+                <div class="cat-count">Up to 50% off hot picks</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Products -->
+      <section class="section" style="padding-top:0">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-eyebrow">🔥 Trending Now</div>
+            <div class="section-title">Hot This Summer</div>
+            <div class="section-sub">Handpicked pieces for your sun-soaked wardrobe</div>
+          </div>
+          <div class="grid-4" id="featured-products"></div>
+          <div style="text-align:center;margin-top:40px;">
+            <button class="btn btn-outline btn-lg" onclick="navigateProducts()">🌴 View All Products</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Flash Sale Banner -->
+      <div
+        style="background:linear-gradient(135deg, #1fa5b8, #38c6d9, #f47e60);border-top:1px solid rgba(255,255,255,0.1);border-bottom:1px solid rgba(255,255,255,0.1);padding:60px 0;">
+        <div class="container"
+          style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:24px;">
+          <div>
+            <div
+              style="font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#fff;margin-bottom:8px;opacity:.85;">
+              🏖️ Limited Time Summer Offer</div>
+            <div
+              style="font-family:'Playfair Display',serif;font-size:clamp(28px,4vw,44px);color:#fff;font-weight:300;">
+              Summer Splash — Up to <em style="color:#ffecd2;">50% Off</em></div>
+            <div style="color:rgba(255,255,255,.75);margin-top:8px;">On selected summer essentials. While stocks last.</div>
+          </div>
+          <button class="btn btn-lg" style="background:rgba(255,255,255,.95);color:#1fa5b8;border-radius:50px;box-shadow:0 4px 20px rgba(0,0,0,0.15);" onclick="navigateSale()">Shop Sale <i
+              class="fas fa-sun"></i></button>
+        </div>
+      </div>
+
+      <!-- New Arrivals -->
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-eyebrow">🌺 Just Dropped</div>
+            <div class="section-title">Fresh Arrivals</div>
+          </div>
+          <div class="grid-4" id="new-arrivals"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ██ PRODUCTS ██ -->
+    <div class="page" id="page-products">
+      <div class="container" style="padding-top:40px;padding-bottom:40px;">
+        <div style="margin-bottom:24px;">
+          <div style="font-family:'Playfair Display',serif;font-size:28px;color:var(--white);" id="products-title">All
+            Products</div>
+          <div style="color:var(--text-dim);font-size:13px;margin-top:4px;" id="products-subtitle">Showing all items
+          </div>
+        </div>
+        <div style="display:flex;gap:32px;">
+          <!-- Sidebar Filters -->
+          <div class="filter-sidebar">
+            <div class="filter-section">
+              <div class="filter-title">Category</div>
+              <div class="filter-option"><input type="checkbox" id="f-all" checked onchange="applyFilters()"><label
+                  for="f-all">All</label><span class="text-sm text-muted" id="fc-all">0</span></div>
+              <div class="filter-option"><input type="checkbox" id="f-men" onchange="applyFilters()"><label
+                  for="f-men">Men</label><span class="text-sm text-muted" id="fc-men">0</span></div>
+              <div class="filter-option"><input type="checkbox" id="f-women" onchange="applyFilters()"><label
+                  for="f-women">Women</label><span class="text-sm text-muted" id="fc-women">0</span></div>
+              <div class="filter-option"><input type="checkbox" id="f-acc" onchange="applyFilters()"><label
+                  for="f-acc">Accessories</label><span class="text-sm text-muted" id="fc-acc">0</span></div>
+            </div>
+            <div class="filter-section">
+              <div class="filter-title">Size</div>
+              <div class="size-grid" id="size-filter"></div>
+            </div>
+            <div class="filter-section">
+              <div class="filter-title">Price Range</div>
+              <div style="font-size:12px;color:var(--text-dim);margin-bottom:8px;">₱<span id="pr-min">0</span> — ₱<span
+                  id="pr-max">5000</span></div>
+              <input type="range" min="0" max="5000" step="100" value="5000" class="input" id="price-range"
+                oninput="document.getElementById('pr-max').textContent=this.value;applyFilters()">
+            </div>
+            <div class="filter-section">
+              <div class="filter-title">Availability</div>
+              <div class="filter-option"><input type="checkbox" id="f-instock" onchange="applyFilters()"><label
+                  for="f-instock">In Stock Only</label></div>
+            </div>
+            <div class="filter-section">
+              <button class="btn btn-outline btn-full btn-sm" onclick="clearFilters()">Clear Filters</button>
+            </div>
+          </div>
+          <!-- Product Grid -->
+          <div style="flex:1;">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
+              <div style="font-size:13px;color:var(--text-dim);" id="product-count-label">0 products</div>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <label style="font-size:12px;color:var(--text-dim);">Sort:</label>
+                <select class="input select" style="width:auto;" onchange="sortProducts(this.value)">
+                  <option value="default">Default</option>
+                  <option value="price-asc">Price: Low to High</option>
+                  <option value="price-desc">Price: High to Low</option>
+                  <option value="newest">Newest</option>
+                  <option value="bestselling">Best Selling</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid-4" id="product-grid" style="grid-template-columns:repeat(3,1fr);"></div>
+            <div id="no-products" class="empty-state hidden">
+              <div class="empty-icon">🔍</div>
+              <div class="empty-title">No products found</div>
+              <div class="empty-sub">Try adjusting your filters</div>
+              <button class="btn btn-outline" onclick="clearFilters()">Clear Filters</button>
+            </div>
+            <div class="pagination" id="pagination"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ██ PRODUCT DETAIL ██ -->
+    <div class="page" id="page-detail">
+      <div class="container" style="padding-top:40px;padding-bottom:40px;">
+        <!-- Breadcrumb -->
+        <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text-dim);margin-bottom:32px;">
+          <span style="cursor:pointer;hover:color:var(--gold)" onclick="navigate('home')">Home</span>
+          <i class="fas fa-chevron-right" style="font-size:10px;"></i>
+          <span style="cursor:pointer" onclick="navigateProducts()" id="detail-breadcrumb-cat">Products</span>
+          <i class="fas fa-chevron-right" style="font-size:10px;"></i>
+          <span id="detail-breadcrumb-name" style="color:var(--text);">Product</span>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;" id="detail-layout">
+          <div class="detail-gallery" id="detail-gallery">
+            <div class="thumb-list" id="detail-thumbs"></div>
+            <div class="main-img" id="detail-main-img"></div>
+          </div>
+          <div class="detail-info" id="detail-info"></div>
+        </div>
+        <!-- Tabs -->
+        <div>
+          <div class="detail-tabs">
+            <div class="detail-tab active" onclick="switchTab('desc',this)">Description</div>
+            <div class="detail-tab" onclick="switchTab('size-guide',this)">Size Guide</div>
+            <div class="detail-tab" onclick="switchTab('shipping',this)">Shipping & Returns</div>
+          </div>
+          <div class="detail-tab-content">
+            <div id="tab-desc" style="color:var(--text-dim);line-height:1.9;"></div>
+            <div id="tab-size-guide" class="hidden">
+              <table style="width:auto;">
+                <thead>
+                  <tr>
+                    <th>Size</th>
+                    <th>Chest</th>
+                    <th>Waist</th>
+                    <th>Hip</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>XS</td>
+                    <td>82–86 cm</td>
+                    <td>60–64 cm</td>
+                    <td>86–90 cm</td>
+                  </tr>
+                  <tr>
+                    <td>S</td>
+                    <td>86–90 cm</td>
+                    <td>64–68 cm</td>
+                    <td>90–94 cm</td>
+                  </tr>
+                  <tr>
+                    <td>M</td>
+                    <td>90–94 cm</td>
+                    <td>68–72 cm</td>
+                    <td>94–98 cm</td>
+                  </tr>
+                  <tr>
+                    <td>L</td>
+                    <td>94–100 cm</td>
+                    <td>72–78 cm</td>
+                    <td>98–104 cm</td>
+                  </tr>
+                  <tr>
+                    <td>XL</td>
+                    <td>100–108 cm</td>
+                    <td>78–86 cm</td>
+                    <td>104–112 cm</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div id="tab-shipping" class="hidden" style="color:var(--text-dim);line-height:1.9;">
+              <p><strong style="color:var(--text)">Standard Shipping:</strong> 3–5 business days • ₱150 (Free over
+                ₱2,000)</p>
+              <p style="margin-top:12px;"><strong style="color:var(--text)">Express Shipping:</strong> 1–2 business days
+                • ₱300</p>
+              <p style="margin-top:12px;"><strong style="color:var(--text)">Returns:</strong> 30-day free returns on
+                unworn items with tags attached.</p>
+            </div>
+          </div>
+        </div>
+        <!-- Related Products -->
+        <div style="margin-top:64px;">
+          <div class="section-header" style="margin-bottom:32px;">
+            <div class="section-eyebrow">You May Also Like</div>
+            <div class="section-title">Related Products</div>
+          </div>
+          <div class="grid-4" id="related-products"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ██ CART ██ -->
+    <div class="page" id="page-cart">
+      <div class="container" style="padding-top:40px;padding-bottom:40px;">
+        <div style="font-family:'Playfair Display',serif;font-size:32px;color:var(--white);margin-bottom:32px;">
+          Shopping Cart <span style="font-size:18px;color:var(--text-dim);" id="cart-item-count"></span></div>
+        <div id="cart-content"></div>
+      </div>
+    </div>
+
+    <!-- ██ AUTH ██ -->
+    <div class="page" id="page-auth">
+      <div class="auth-wrapper">
+        <div class="auth-card">
+          <div class="auth-logo">VELVRA</div>
+          <div id="auth-form-container"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ██ CHECKOUT ██ -->
+    <div class="page" id="page-checkout">
+      <div class="container" style="padding-top:40px;padding-bottom:40px;max-width:960px;">
+        <div style="font-family:'Playfair Display',serif;font-size:32px;color:var(--white);margin-bottom:32px;">
+          Checkout</div>
+        <div class="checkout-steps" id="checkout-steps">
+          <div class="step active" id="step-1">
+            <div class="step-num">1</div>
+            <div class="step-label">Shipping</div>
+          </div>
+          <div class="step-line" id="line-1"></div>
+          <div class="step" id="step-2">
+            <div class="step-num">2</div>
+            <div class="step-label">Payment</div>
+          </div>
+          <div class="step-line" id="line-2"></div>
+          <div class="step" id="step-3">
+            <div class="step-num">3</div>
+            <div class="step-label">Review</div>
+          </div>
+        </div>
+        <div id="checkout-body"></div>
+      </div>
+    </div>
+
+    <!-- ██ ORDER CONFIRMATION ██ -->
+    <div class="page" id="page-order-confirmed">
+      <div class="container">
+        <div class="confirm-box">
+          <div class="confirm-icon"><i class="fas fa-check"></i></div>
+          <div
+            style="font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--success);margin-bottom:8px;">
+            Order Confirmed!</div>
+          <div class="confirm-id" id="confirm-order-id">VLV-000000</div>
+          <div style="color:var(--text-dim);margin-bottom:24px;font-size:14px;">Thank you for your purchase. We've
+            received your order and will begin processing it shortly.</div>
+          <div class="card p-3" style="text-align:left;margin-bottom:24px;" id="confirm-summary"></div>
+          <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+            <button class="btn btn-primary" onclick="navigateTracking(currentOrderId)"><i class="fas fa-truck"></i>
+              Track Order</button>
+            <button class="btn btn-outline" onclick="navigate('account')">My Orders</button>
+            <button class="btn btn-outline" onclick="navigate('home')">Continue Shopping</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ██ ORDER TRACKING ██ -->
+    <div class="page" id="page-tracking">
+      <div class="container" style="padding-top:40px;padding-bottom:40px;max-width:800px;">
+        <div style="font-family:'Playfair Display',serif;font-size:32px;color:var(--white);margin-bottom:8px;">Track
+          Your Order</div>
+        <div style="color:var(--text-dim);margin-bottom:32px;font-size:13px;">Enter your order ID to see real-time
+          status updates</div>
+        <div style="display:flex;gap:10px;margin-bottom:40px;">
+          <input class="input" id="tracking-input" placeholder="Enter Order ID (e.g. VLV-123456)"
+            style="max-width:340px;">
+          <button class="btn btn-primary" onclick="doTracking()">Track <i class="fas fa-search"></i></button>
+        </div>
+        <div id="tracking-result"></div>
+      </div>
+    </div>
+
+    <!-- ██ ACCOUNT ██ -->
+    <div class="page" id="page-account">
+      <div class="container" style="padding-top:40px;padding-bottom:40px;">
+        <div style="font-family:'Playfair Display',serif;font-size:32px;color:var(--white);margin-bottom:32px;">My
+          Account</div>
+        <div class="account-layout">
+          <div class="account-sidebar">
+            <div
+              style="display:flex;align-items:center;gap:12px;padding:16px;background:var(--card);border-radius:12px;margin-bottom:16px;border:1px solid var(--border);"
+              id="account-user-card"></div>
+            <div class="account-nav">
+              <div class="account-nav-item active" onclick="switchAccount('orders',this)"><i class="fas fa-box"></i>My
+                Orders</div>
+              <div class="account-nav-item" onclick="switchAccount('profile',this)"><i class="fas fa-user"></i>Profile
+              </div>
+              <div class="account-nav-item" onclick="switchAccount('addresses',this)"><i
+                  class="fas fa-map-marker-alt"></i>Addresses</div>
+              <div class="account-nav-item" onclick="switchAccount('wishlist',this)"><i
+                  class="fas fa-heart"></i>Wishlist</div>
+              <div style="margin-top:8px;" class="account-nav-item" onclick="doLogout()"><i class="fas fa-sign-out-alt"
+                  style="color:var(--danger)!important;"></i><span style="color:var(--danger)">Sign Out</span></div>
+            </div>
+          </div>
+          <div>
+            <div class="account-section active" id="acct-orders">
+              <div style="font-size:18px;font-weight:600;color:var(--white);margin-bottom:20px;">My Orders</div>
+              <div id="my-orders-list"></div>
+            </div>
+            <div class="account-section" id="acct-profile">
+              <div style="font-size:18px;font-weight:600;color:var(--white);margin-bottom:20px;">Profile Settings</div>
+              <div id="profile-form"></div>
+            </div>
+            <div class="account-section" id="acct-addresses">
+              <div style="font-size:18px;font-weight:600;color:var(--white);margin-bottom:20px;">Saved Addresses</div>
+              <div id="address-section"></div>
+            </div>
+            <div class="account-section" id="acct-wishlist">
+              <div style="font-size:18px;font-weight:600;color:var(--white);margin-bottom:20px;">Wishlist</div>
+              <div id="wishlist-section"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ██ ADMIN ██ -->
+    <div class="page" id="page-admin">
+      <div class="admin-layout">
+        <div class="admin-sidebar" id="admin-sidebar">
+          <div class="admin-logo">
+            <span>VELVRA ADMIN</span>
+            <span class="role" id="admin-role-label">Administrator</span>
+          </div>
+          <div class="admin-nav" id="admin-nav-container">
+            <!-- Dynamically rendered by renderAdminSidebar() based on RBAC role -->
+          </div>
+        </div>
+        <div class="admin-content" id="admin-content">
+          <div class="admin-section active" id="admin-dashboard">
+            <div id="admin-dashboard-body"></div>
+          </div>
+          <div class="admin-section" id="admin-products">
+            <div id="admin-products-body"></div>
+          </div>
+          <div class="admin-section" id="admin-inventory">
+            <div id="admin-inventory-body"></div>
+          </div>
+          <div class="admin-section" id="admin-orders">
+            <div id="admin-orders-body"></div>
+          </div>
+          <div class="admin-section" id="admin-warehouse">
+            <div id="admin-warehouse-body"></div>
+          </div>
+          <div class="admin-section" id="admin-delivery">
+            <div id="admin-delivery-body"></div>
+          </div>
+          <div class="admin-section" id="admin-users">
+            <div id="admin-users-body"></div>
+          </div>
+          <div class="admin-section" id="admin-reports">
+            <div id="admin-reports-body"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ═════ FOOTER ═════ -->
+  <footer id="main-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo">Velvra</div>
+          <p>Summer vibes, all year round. Breezy fabrics, vibrant styles, and beach-ready essentials for your sun-kissed wardrobe. 🌊</p>
+          <div class="footer-social">
+            <div class="social-icon"><i class="fab fa-instagram"></i></div>
+            <div class="social-icon"><i class="fab fa-facebook"></i></div>
+            <div class="social-icon"><i class="fab fa-tiktok"></i></div>
+            <div class="social-icon"><i class="fab fa-twitter"></i></div>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <a onclick="navigateProducts('Men')">Men's Summer</a>
+          <a onclick="navigateProducts('Women')">Women's Summer</a>
+          <a onclick="navigateProducts('Accessories')">Beach Accessories</a>
+          <a onclick="navigateSale()">Summer Sale</a>
+          <a onclick="navigateProducts()">New Drops</a>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <a>Size Guide</a>
+          <a>Shipping Info</a>
+          <a>Returns & Exchanges</a>
+          <a onclick="navigate('tracking')">Track Order</a>
+          <a>Contact Us</a>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a>About Velvra</a>
+          <a>Sustainability</a>
+          <a>Careers</a>
+          <a>Press</a>
+          <a>Privacy Policy</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2025 Velvra. All rights reserved. ☀️</div>
+        <div style="display:flex;gap:16px;flex-wrap:wrap;justify-content:flex-end;">
+          <span>Visa</span><span>Mastercard</span><span>GCash</span><span>Maya</span><span>COD</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+
+</html>
