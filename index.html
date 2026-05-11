@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VELVRA — Summer Collection</title>
+  <title>Sulyap Lubang — Beach Collection</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link
     href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Poppins:wght@300;400;500;600&family=Pacifico&display=swap"
@@ -33,13 +33,10 @@
   <!-- ════════════════════════════════════════════ NAVBAR ══ -->
   <nav id="navbar">
     <div class="nav-inner">
-      <a class="nav-logo" onclick="navigate('home')">VELVRA</a>
+      <a class="nav-logo" onclick="navigate('home')" style="font-size:16px;letter-spacing:1px;">SULYAP LUBANG</a>
       <div class="nav-links">
         <a onclick="navigate('home')">Home</a>
-        <a onclick="navigateProducts('Men')">Men</a>
-        <a onclick="navigateProducts('Women')">Women</a>
-        <a onclick="navigateProducts('Accessories')">Accessories</a>
-        <a onclick="navigateProducts()">Sale</a>
+        <a onclick="navigateProducts()">Products</a>
       </div>
       <div class="nav-search" id="search-wrap">
         <i class="fas fa-search icon"></i>
@@ -66,14 +63,16 @@
       <div class="hero">
         <div class="hero-bg"></div>
         <div class="hero-grain"></div>
-        <div class="hero-deco">VELVRA</div>
+        <div class="hero-deco">SULYAP LUBANG</div>
         <div class="hero-content container">
-          <div class="hero-label">☀️ Summer 2025 Collection</div>
-          <div class="hero-title">Chase The<br><em>Sunshine</em></div>
-          <div class="hero-desc">Breezy essentials for sun-kissed days. From beach to boardwalk — dress for the life you love.</div>
+          <div class="hero-label">🏖️ Sulyap Lubang: Bitbit ang Ganda ng Lubang.</div>
+          <div class="hero-title">Beach<br><em>Essentials</em></div>
+          <div class="hero-desc">Discover premium beach products from Lubang Island. Swimwear, accessories, and
+            everything you need for the perfect beach day.</div>
           <div class="hero-actions">
-            <button class="btn btn-primary btn-lg" onclick="navigateProducts()"><i class="fas fa-umbrella-beach"></i> Shop Summer</button>
-            <button class="btn btn-outline btn-lg" onclick="navigateProducts('Women')">🌊 Women's</button>
+            <button class="btn btn-primary btn-lg" onclick="navigateProducts()"><i class="fas fa-umbrella-beach"></i>
+              Shop Beach</button>
+            <button class="btn btn-outline btn-lg" onclick="navigateProducts('Kids')">🧒 Kids Collection</button>
           </div>
         </div>
       </div>
@@ -98,14 +97,14 @@
             <div class="section-eyebrow">🌊 Shop by Category</div>
             <div class="section-title">Find Your Summer Style</div>
           </div>
-          <div class="cat-grid">
+          <div class="cat-grid" style="grid-template-columns:repeat(2,1fr);">
             <div class="cat-card" onclick="navigateProducts('Men')">
               <div class="cat-bg cat-bg-men"></div>
               <div class="cat-overlay"></div>
               <div class="cat-icon"><i class="fas fa-person"></i></div>
               <div class="cat-content">
-                <div class="cat-label">Men's Collection</div>
-                <div class="cat-count">Beach-ready shorts, tees & linens</div>
+                <div class="cat-label">Men's Beach</div>
+                <div class="cat-count">Swim trunks, rash guards & more</div>
               </div>
             </div>
             <div class="cat-card" onclick="navigateProducts('Women')">
@@ -113,26 +112,26 @@
               <div class="cat-overlay"></div>
               <div class="cat-icon"><i class="fas fa-person-dress"></i></div>
               <div class="cat-content">
-                <div class="cat-label">Women's Collection</div>
-                <div class="cat-count">Flowy dresses & tropical vibes</div>
+                <div class="cat-label">Women's Beach</div>
+                <div class="cat-count">Bikinis, swimsuits & cover-ups</div>
+              </div>
+            </div>
+            <div class="cat-card" onclick="navigateProducts('Kids')">
+              <div class="cat-bg cat-bg-kids"></div>
+              <div class="cat-overlay"></div>
+              <div class="cat-icon"><i class="fas fa-child"></i></div>
+              <div class="cat-content">
+                <div class="cat-label">Kids' Beach</div>
+                <div class="cat-count">Swim shorts, rash guards & toys</div>
               </div>
             </div>
             <div class="cat-card" onclick="navigateProducts('Accessories')">
               <div class="cat-bg cat-bg-acc"></div>
               <div class="cat-overlay"></div>
-              <div class="cat-icon"><i class="fas fa-hat-cowboy"></i></div>
+              <div class="cat-icon"><i class="fas fa-umbrella-beach"></i></div>
               <div class="cat-content">
-                <div class="cat-label">Accessories</div>
-                <div class="cat-count">Hats, shades & beach essentials</div>
-              </div>
-            </div>
-            <div class="cat-card" onclick="navigateSale()">
-              <div class="cat-bg cat-bg-sale"></div>
-              <div class="cat-overlay"></div>
-              <div class="cat-icon"><i class="fas fa-sun"></i></div>
-              <div class="cat-content">
-                <div class="cat-label">Summer Sale 🔥</div>
-                <div class="cat-count">Up to 50% off hot picks</div>
+                <div class="cat-label">Beach Accessories</div>
+                <div class="cat-count">Dry bags, chairs & beach gear</div>
               </div>
             </div>
           </div>
@@ -166,10 +165,12 @@
             <div
               style="font-family:'Playfair Display',serif;font-size:clamp(28px,4vw,44px);color:#fff;font-weight:300;">
               Summer Splash — Up to <em style="color:#ffecd2;">50% Off</em></div>
-            <div style="color:rgba(255,255,255,.75);margin-top:8px;">On selected summer essentials. While stocks last.</div>
+            <div style="color:rgba(255,255,255,.75);margin-top:8px;">On selected summer essentials. While stocks last.
+            </div>
           </div>
-          <button class="btn btn-lg" style="background:rgba(255,255,255,.95);color:#1fa5b8;border-radius:50px;box-shadow:0 4px 20px rgba(0,0,0,0.15);" onclick="navigateSale()">Shop Sale <i
-              class="fas fa-sun"></i></button>
+          <button class="btn btn-lg"
+            style="background:rgba(255,255,255,.95);color:#1fa5b8;border-radius:50px;box-shadow:0 4px 20px rgba(0,0,0,0.15);"
+            onclick="navigateSale()">Shop Sale <i class="fas fa-sun"></i></button>
         </div>
       </div>
 
@@ -199,19 +200,18 @@
           <div class="filter-sidebar">
             <div class="filter-section">
               <div class="filter-title">Category</div>
-              <div class="filter-option"><input type="checkbox" id="f-all" checked onchange="applyFilters()"><label
+              <div class="filter-option"><input type="checkbox" id="f-all" checked onchange="handleCatClick('all')"><label
                   for="f-all">All</label><span class="text-sm text-muted" id="fc-all">0</span></div>
-              <div class="filter-option"><input type="checkbox" id="f-men" onchange="applyFilters()"><label
+              <div class="filter-option"><input type="checkbox" id="f-men" onchange="handleCatClick('men')"><label
                   for="f-men">Men</label><span class="text-sm text-muted" id="fc-men">0</span></div>
-              <div class="filter-option"><input type="checkbox" id="f-women" onchange="applyFilters()"><label
+              <div class="filter-option"><input type="checkbox" id="f-women" onchange="handleCatClick('women')"><label
                   for="f-women">Women</label><span class="text-sm text-muted" id="fc-women">0</span></div>
-              <div class="filter-option"><input type="checkbox" id="f-acc" onchange="applyFilters()"><label
+              <div class="filter-option"><input type="checkbox" id="f-kids" onchange="handleCatClick('kids')"><label
+                  for="f-kids">Kids</label><span class="text-sm text-muted" id="fc-kids">0</span></div>
+              <div class="filter-option"><input type="checkbox" id="f-acc" onchange="handleCatClick('acc')"><label
                   for="f-acc">Accessories</label><span class="text-sm text-muted" id="fc-acc">0</span></div>
             </div>
-            <div class="filter-section">
-              <div class="filter-title">Size</div>
-              <div class="size-grid" id="size-filter"></div>
-            </div>
+
             <div class="filter-section">
               <div class="filter-title">Price Range</div>
               <div style="font-size:12px;color:var(--text-dim);margin-bottom:8px;">₱<span id="pr-min">0</span> — ₱<span
@@ -361,7 +361,7 @@
     <div class="page" id="page-auth">
       <div class="auth-wrapper">
         <div class="auth-card">
-          <div class="auth-logo">VELVRA</div>
+          <div class="auth-logo">SULYAP LUBANG</div>
           <div id="auth-form-container"></div>
         </div>
       </div>
@@ -480,7 +480,7 @@
       <div class="admin-layout">
         <div class="admin-sidebar" id="admin-sidebar">
           <div class="admin-logo">
-            <span>VELVRA ADMIN</span>
+            <span>SULYAP ADMIN</span>
             <span class="role" id="admin-role-label">Administrator</span>
           </div>
           <div class="admin-nav" id="admin-nav-container">
@@ -523,8 +523,9 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <div class="logo">Velvra</div>
-          <p>Summer vibes, all year round. Breezy fabrics, vibrant styles, and beach-ready essentials for your sun-kissed wardrobe. 🌊</p>
+          <div class="logo">Sulyap Lubang</div>
+          <p>Bitbit ang Ganda ng Lubang. Premium beach products — swimwear, accessories, and everything for your perfect
+            beach day. 🌊</p>
           <div class="footer-social">
             <div class="social-icon"><i class="fab fa-instagram"></i></div>
             <div class="social-icon"><i class="fab fa-facebook"></i></div>
@@ -534,11 +535,11 @@
         </div>
         <div class="footer-col">
           <h4>Shop</h4>
-          <a onclick="navigateProducts('Men')">Men's Summer</a>
-          <a onclick="navigateProducts('Women')">Women's Summer</a>
+          <a onclick="navigateProducts('Men')">Men's Beach</a>
+          <a onclick="navigateProducts('Women')">Women's Beach</a>
+          <a onclick="navigateProducts('Kids')">Kids' Beach</a>
           <a onclick="navigateProducts('Accessories')">Beach Accessories</a>
-          <a onclick="navigateSale()">Summer Sale</a>
-          <a onclick="navigateProducts()">New Drops</a>
+          <a onclick="navigateProducts()">All Products</a>
         </div>
         <div class="footer-col">
           <h4>Support</h4>
@@ -550,7 +551,7 @@
         </div>
         <div class="footer-col">
           <h4>Company</h4>
-          <a>About Velvra</a>
+          <a>About Sulyap Lubang</a>
           <a>Sustainability</a>
           <a>Careers</a>
           <a>Press</a>
@@ -558,7 +559,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <div>© 2025 Velvra. All rights reserved. ☀️</div>
+        <div>© 2025 Sulyap Lubang. All rights reserved. 🏖️</div>
         <div style="display:flex;gap:16px;flex-wrap:wrap;justify-content:flex-end;">
           <span>Visa</span><span>Mastercard</span><span>GCash</span><span>Maya</span><span>COD</span>
         </div>
